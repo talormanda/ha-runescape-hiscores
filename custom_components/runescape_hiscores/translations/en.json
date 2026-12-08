@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RuneScape 3 Hiscores",
+        "description": "Enter the display name of the RuneScape 3 player to track. The name is looked up on the public hiscores.",
+        "data": {
+          "player": "Player name"
+        }
+      }
+    },
+    "error": {
+      "invalid_player": "Player names are 1-12 characters: letters, numbers, spaces, hyphens, or underscores.",
+      "player_not_found": "That player was not found on the RuneScape 3 hiscores.",
+      "cannot_connect": "Could not reach the RuneScape hiscores, or the response was not valid."
+    },
+    "abort": {
+      "already_configured": "That player is already being tracked."
+    }
+  }
+}

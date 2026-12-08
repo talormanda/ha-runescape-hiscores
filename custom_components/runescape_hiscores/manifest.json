@@ -1,0 +1,12 @@
+{
+  "domain": "runescape_hiscores",
+  "name": "RuneScape 3 Hiscores",
+  "codeowners": ["@talormanda"],
+  "config_flow": true,
+  "documentation": "https://github.com/YOUR_GITHUB_USERNAME/ha-runescape-hiscores",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/YOUR_GITHUB_USERNAME/ha-runescape-hiscores/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
