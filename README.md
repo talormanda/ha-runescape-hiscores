@@ -60,6 +60,4 @@ happy with the new ones.
 ## Development
 
 CI runs [hassfest](https://github.com/home-assistant/actions) and the HACS
-validation action on every push. Before publishing, replace the
-`talormanda` and `Aaron` placeholders in `manifest.json`,
-`hacs.json` docs, `README.md`, and `LICENSE`.
+validation action on every push.
