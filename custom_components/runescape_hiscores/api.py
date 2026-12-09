@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from typing import Any
 
 import aiohttp
@@ -72,10 +73,18 @@ async def async_fetch_player(
                 if response.status == 404:
                     raise PlayerNotFound(player)
                 response.raise_for_status()
-                # content_type=None: if something returns an HTML page instead
-                # of JSON, this raises ValueError (handled below) rather than
-                # silently handing back garbage.
-                raw = await response.json(content_type=None)
+                status = response.status
+                content_type = response.headers.get("content-type")
+                text = await response.text()
+        try:
+            raw = json.loads(text)
+        except ValueError as err:
+            # Include the start of the body so a log line shows exactly what
+            # came back (e.g. an HTML page instead of JSON).
+            raise CannotConnect(
+                f"Response was not JSON (status {status}, "
+                f"content-type {content_type}, starts with: {text[:100]!r})"
+            ) from err
     except PlayerNotFound:
         raise
     except (aiohttp.ClientError, TimeoutError, ValueError) as err:
