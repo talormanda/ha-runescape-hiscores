@@ -43,8 +43,14 @@ Each player becomes a device named `RuneScape - <name>`, with entities like
 
 ## Notes
 
-- Polling is hourly. The hiscores only update when the player plays, and this
-  keeps load on Jagex's servers low.
+- Polling defaults to once per hour and is adjustable: **Settings -> Devices & services ->
+  RuneScape 3 Hiscores -> Configure** lets you set the interval in whole hours (1 to 8760).
+  The hiscores only update when the player plays, and a longer interval keeps load on
+  Jagex's servers low. You can still force a refresh at any time with the
+  `homeassistant.update_entity` action.
+- With several players, all requests share one queue and are sent at least 60 seconds
+  apart (`REQUEST_GAP_SECONDS` in `const.py`). After a restart each player's sensors fill
+  in one by one, a minute apart, instead of all hitting Jagex at the same instant.
 - When the `curl` program is available on the Home Assistant host/container, the
   integration uses it to fetch the hiscores; otherwise it uses Home Assistant's
   built-in HTTP client. Some installs get Jagex's website back instead of JSON from

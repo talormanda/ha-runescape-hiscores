@@ -17,5 +17,19 @@
     "abort": {
       "already_configured": "That player is already being tracked."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "RuneScape 3 Hiscores options",
+        "description": "How often should this player's hiscores be fetched? All of the player's sensors share one request.",
+        "data": {
+          "poll_hours": "Update interval (hours)"
+        },
+        "data_description": {
+          "poll_hours": "Whole hours, 1 or more. Hiscores only change when the player plays. Saving reloads the integration and fetches once immediately."
+        }
+      }
+    }
   }
 }

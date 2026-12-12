@@ -41,6 +41,9 @@ async def async_setup_entry(
 
     @callback
     def _async_add_new_entities() -> None:
+        # The first fetch happens in the background, so there may be no data yet.
+        if coordinator.data is None:
+            return
         new: list[HiscoresSensor] = []
         for group, fields in GROUP_FIELDS.items():
             for key in coordinator.data.get(group, {}):
