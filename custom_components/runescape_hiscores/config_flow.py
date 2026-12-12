@@ -35,10 +35,31 @@ from .const import (
 PLAYER_PATTERN = re.compile(r"^[A-Za-z0-9 _-]{1,12}$")
 
 
+def _poll_hours_schema(default: int) -> vol.Schema:
+    """Schema for the update-interval field (used by setup and by Configure)."""
+    return vol.Schema(
+        {
+            vol.Required(CONF_POLL_HOURS, default=default): NumberSelector(
+                NumberSelectorConfig(
+                    min=MIN_POLL_HOURS,
+                    max=MAX_POLL_HOURS,
+                    step=1,
+                    mode=NumberSelectorMode.BOX,
+                    unit_of_measurement="h",
+                )
+            )
+        }
+    )
+
+
 class HiscoresConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle the config flow."""
+    """Handle the config flow: player name, then update interval."""
 
     VERSION = 1
+
+    def __init__(self) -> None:
+        """Initialize the flow."""
+        self._player: str | None = None
 
     @staticmethod
     @callback
@@ -49,7 +70,7 @@ class HiscoresConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Ask for the player name and check it exists."""
+        """Step 1: ask for the player name and check it exists."""
         errors: dict[str, str] = {}
 
         if user_input is not None:
@@ -68,9 +89,8 @@ class HiscoresConfigFlow(ConfigFlow, domain=DOMAIN):
                 except CannotConnect:
                     errors["base"] = "cannot_connect"
                 else:
-                    return self.async_create_entry(
-                        title=player, data={CONF_PLAYER: player}
-                    )
+                    self._player = player
+                    return await self.async_step_interval()
 
         return self.async_show_form(
             step_id="user",
@@ -78,9 +98,28 @@ class HiscoresConfigFlow(ConfigFlow, domain=DOMAIN):
             errors=errors,
         )
 
+    async def async_step_interval(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Step 2: choose how often to update (in hours)."""
+        assert self._player is not None
+
+        if user_input is not None:
+            return self.async_create_entry(
+                title=self._player,
+                data={CONF_PLAYER: self._player},
+                options={CONF_POLL_HOURS: int(user_input[CONF_POLL_HOURS])},
+            )
+
+        return self.async_show_form(
+            step_id="interval",
+            data_schema=_poll_hours_schema(DEFAULT_POLL_HOURS),
+            description_placeholders={"player": self._player},
+        )
+
 
 class HiscoresOptionsFlow(OptionsFlow):
-    """Let the user choose how often to poll the hiscores, in hours."""
+    """Let the user change how often to poll the hiscores, in hours."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
@@ -92,17 +131,6 @@ class HiscoresOptionsFlow(OptionsFlow):
             )
 
         current = int(self.config_entry.options.get(CONF_POLL_HOURS, DEFAULT_POLL_HOURS))
-        schema = vol.Schema(
-            {
-                vol.Required(CONF_POLL_HOURS, default=current): NumberSelector(
-                    NumberSelectorConfig(
-                        min=MIN_POLL_HOURS,
-                        max=MAX_POLL_HOURS,
-                        step=1,
-                        mode=NumberSelectorMode.BOX,
-                        unit_of_measurement="h",
-                    )
-                )
-            }
+        return self.async_show_form(
+            step_id="init", data_schema=_poll_hours_schema(current)
         )
-        return self.async_show_form(step_id="init", data_schema=schema)

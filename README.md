@@ -1,5 +1,7 @@
 # RuneScape 3 Hiscores for Home Assistant
 
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=talormanda&repository=ha-runescape-hiscores&category=integration)
+
 An **unofficial** Home Assistant integration that tracks a player's skills and
 activities from the public RuneScape 3 hiscores, using Jagex's official
 `index_lite.json` API.
@@ -9,8 +11,8 @@ activities from the public RuneScape 3 hiscores, using Jagex's official
 
 ## Features
 
-- Set up from the UI: type a player name, done. No YAML.
-- One request per player per hour feeds every sensor.
+- Set up from the UI: type a player name, pick an update interval, done. No YAML.
+- One request per player feeds every sensor, once an hour by default (adjustable).
 - Multiple players supported (add the integration once per player).
 - Skill **XP** and **Level** sensors enabled by default.
 - Skill **Rank**, and all **activity** score/rank sensors, available but
@@ -19,24 +21,33 @@ activities from the public RuneScape 3 hiscores, using Jagex's official
 - Players or fields with no data (Jagex reports `-1`) show as *unknown*
   instead of a misleading number.
 
+<!-- ha-marketplace:exclude-start -->
 ## Install
 
-### With HACS (custom repository)
+Click the badge at the top of this page to open the repository in the Marketplace of
+your own Home Assistant (Home Assistant 2026.11 or newer), then press **Download**.
+You can also search for **RuneScape 3 Hiscores** in the Marketplace.
 
-1. HACS -> three-dot menu -> **Custom repositories**.
-2. Add `https://github.com/talormanda/ha-runescape-hiscores`
-   with category **Integration**.
-3. Install **RuneScape 3 Hiscores** and restart Home Assistant.
+The first install needs no restart. Later updates ask for one, with a restart button
+under **Settings -> Repairs**.
+
+On older Home Assistant versions, add
+`https://github.com/talormanda/ha-runescape-hiscores` as a custom repository
+(category **Integration**) in HACS instead.
 
 ### Manual
 
 Copy `custom_components/runescape_hiscores` into your Home Assistant
 `config/custom_components/` folder and restart.
+<!-- ha-marketplace:exclude-end -->
 
 ## Set up
 
-**Settings -> Devices & services -> Add integration -> RuneScape 3 Hiscores**,
-then enter the player's display name (1-12 characters).
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=runescape_hiscores)
+
+Or go to **Settings -> Devices & services -> Add integration -> RuneScape 3 Hiscores**,
+then enter the player's display name (1-12 characters). A second screen asks how often
+to update, in hours (default 1); you can change it later with **Configure**.
 
 Each player becomes a device named `RuneScape - <name>`, with entities like
 `sensor.runescape_<name>_attack_xp` and `sensor.runescape_<name>_attack_level`.
@@ -62,13 +73,8 @@ Each player becomes a device named `RuneScape - <name>`, with entities like
   example a bad DNS cache), the integration reports a connection error rather
   than bad data.
 
-## Moving from a YAML REST setup
-
-This integration creates its own entities, so entity IDs and history will not
-carry over from `rest:` sensors. Remove the old YAML sensors after you are
-happy with the new ones.
-
 ## Development
 
-CI runs [hassfest](https://github.com/home-assistant/actions) and the HACS
-validation action on every push.
+CI runs [hassfest](https://github.com/home-assistant/actions) and the
+[HACS action](https://github.com/hacs/action) on every push, the same checks the
+Marketplace catalog requires.
