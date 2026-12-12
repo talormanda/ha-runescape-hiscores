@@ -17,3 +17,8 @@ REQUEST_TIMEOUT = 30
 # Hiscores only change when the player plays, and Jagex asks API users to be
 # considerate, so poll gently.
 UPDATE_INTERVAL = timedelta(hours=1)
+
+# Fetch with the system `curl` binary when it exists (falls back to aiohttp when it
+# does not). On some Home Assistant installs the built-in HTTP clients get the Jagex
+# website back instead of JSON on every request after the first, while curl does not.
+PREFER_CURL = True

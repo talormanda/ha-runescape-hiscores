@@ -45,6 +45,11 @@ Each player becomes a device named `RuneScape - <name>`, with entities like
 
 - Polling is hourly. The hiscores only update when the player plays, and this
   keeps load on Jagex's servers low.
+- When the `curl` program is available on the Home Assistant host/container, the
+  integration uses it to fetch the hiscores; otherwise it uses Home Assistant's
+  built-in HTTP client. Some installs get Jagex's website back instead of JSON from
+  the built-in clients, while curl works. Set `PREFER_CURL = False` in `const.py`
+  to always use the built-in client.
 - Only the main RuneScape 3 hiscores are supported (not Old School, and not
   Ironman/Hardcore instances).
 - If Home Assistant resolves `secure.runescape.com` to the wrong place (for
