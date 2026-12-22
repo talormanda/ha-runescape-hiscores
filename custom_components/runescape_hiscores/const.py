@@ -33,3 +33,11 @@ REQUEST_GAP_SECONDS = 60
 
 # After a failed fetch, retry sooner than the normal interval (never later than it).
 RETRY_INTERVAL = timedelta(minutes=10)
+
+# Jagex's API uses internal skill names that differ from what players see in game.
+# Only the displayed name changes; entity unique IDs keep using the API name, so
+# existing entities are updated in place instead of duplicated.
+SKILL_DISPLAY_NAMES = {
+    "Hitpoints": "Constitution",
+    "Runecraft": "Runecrafting",
+}

@@ -10,7 +10,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, SKILL_DISPLAY_NAMES
 from .coordinator import HiscoresConfigEntry, HiscoresCoordinator
 
 # Which numeric fields become sensors for each group.
@@ -78,7 +78,8 @@ class HiscoresSensor(CoordinatorEntity[HiscoresCoordinator], SensorEntity):
         self._field = field
 
         player = coordinator.player
-        self._attr_name = f"{key} {FIELD_LABELS[field]}"
+        label = SKILL_DISPLAY_NAMES.get(key, key) if group == "skills" else key
+        self._attr_name = f"{label} {FIELD_LABELS[field]}"
         self._attr_unique_id = f"{player.lower()}_{group}_{_slug(key)}_{field}"
         self._attr_entity_registry_enabled_default = (group, field) in ENABLED_BY_DEFAULT
         self._attr_device_info = DeviceInfo(
