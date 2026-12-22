@@ -1,7 +1,5 @@
 # RuneScape 3 Hiscores for Home Assistant
 
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=talormanda&repository=ha-runescape-hiscores&category=integration)
-
 An **unofficial** Home Assistant integration that tracks a player's skills and
 activities from the public RuneScape 3 hiscores, using Jagex's official
 `index_lite.json` API.
@@ -24,16 +22,25 @@ activities from the public RuneScape 3 hiscores, using Jagex's official
 <!-- ha-marketplace:exclude-start -->
 ## Install
 
-Click the badge at the top of this page to open the repository in the Marketplace of
-your own Home Assistant (Home Assistant 2026.11 or newer), then press **Download**.
-You can also search for **RuneScape 3 Hiscores** in the Marketplace.
+This integration is **not in the Marketplace catalog yet**, so you add it from its
+repository link as a custom repository. You need Home Assistant 2026.11 or newer, and the
+Marketplace needs a GitHub connection for custom repositories.
+
+1. Go to **Settings -> Marketplace**.
+2. Choose **Add from link** and enter
+   `https://github.com/talormanda/ha-runescape-hiscores`.
+3. Open **RuneScape 3 Hiscores** in the Marketplace and press **Download**.
+
+Shortcut: this badge opens the repository in the Marketplace of your own Home Assistant
+and offers to add it as a custom repository.
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=talormanda&repository=ha-runescape-hiscores&category=integration)
 
 The first install needs no restart. Later updates ask for one, with a restart button
 under **Settings -> Repairs**.
 
-On older Home Assistant versions, add
-`https://github.com/talormanda/ha-runescape-hiscores` as a custom repository
-(category **Integration**) in HACS instead.
+On Home Assistant before 2026.11 there is no Marketplace: add the repository as a custom
+repository in HACS instead (category **Integration**).
 
 ### Manual
 
@@ -42,6 +49,8 @@ Copy `custom_components/runescape_hiscores` into your Home Assistant
 <!-- ha-marketplace:exclude-end -->
 
 ## Set up
+
+After the download:
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=runescape_hiscores)
 
@@ -76,5 +85,6 @@ Each player becomes a device named `RuneScape - <name>`, with entities like
 ## Development
 
 CI runs [hassfest](https://github.com/home-assistant/actions) and the
-[HACS action](https://github.com/hacs/action) on every push, the same checks the
-Marketplace catalog requires.
+[HACS validation action](https://github.com/hacs/action) on every push. These are the
+checks the Marketplace catalog requires; the integration can be submitted to the catalog
+once it has a full GitHub release and both checks pass.
